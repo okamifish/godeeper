@@ -102,6 +102,7 @@ The public landing page is `frontend/public/landing.html` and is served at `/lan
 - `ENCRYPTION_KEY` is backed up; losing it makes stored user API keys unreadable.
 - Database backups are enabled and tested.
 - Admin emails are explicitly listed; there is no default admin password.
+- You are the operator of your deployment: accounts, canvases, images, and AI keys stay in your database. The project maintainers do not receive them.
 - Replace the legal placeholders (`operator`, `email`, `jurisdiction`) in `frontend/src/lib/legal-content.ts` before a public deployment.
 - Run a secret scan before every deployment.
 

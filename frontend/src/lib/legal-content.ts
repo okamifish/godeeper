@@ -44,8 +44,8 @@ export const privacyPolicy: LegalDoc = {
       en: `This Privacy Policy explains how ${LEGAL_META.operator} ("we", "us") collects, uses, stores, and shares personal information when you use the GoDeeper website, web app, public share pages, and related APIs. This policy is part of our Terms of Service.`,
     },
     {
-      zh: "如果你使用的是由第三方部署的 GoDeeper 实例，该实例的运营方是向你提供服务的主体；此时“我们”指该运营方，请同时查看其提供的隐私说明。",
-      en: "If you use a GoDeeper instance deployed by a third party, that operator provides the service to you. In that case, \"we\" means that operator, and you should also review the privacy notice they provide.",
+      zh: "GoDeeper 社区版是开源软件。项目维护者只发布源代码，不运营面向公众的社区版托管服务，也不会接收你自托管实例中的数据。你使用的实例由部署该实例的主体运营；本政策中的“我们”指该运营方。请同时查看其提供的隐私说明。",
+      en: "The GoDeeper community edition is open-source software. The project maintainers publish source code only; they do not operate a public hosted community service and do not receive data from instances you self-host. The entity operating the instance you use provides the service to you, and \"we\" in this policy means that operator. Please also review any privacy notice they provide.",
     },
   ],
   sections: [
@@ -273,6 +273,10 @@ export const termsOfService: LegalDoc = {
     {
       zh: "创建账号或使用本服务，即表示你同意本条款与《隐私政策》。如果你不同意，请不要使用本服务。",
       en: "By creating an account or using the Service, you agree to these Terms and our Privacy Policy. If you do not agree, do not use the Service.",
+    },
+    {
+      zh: "GoDeeper 社区版是开源软件。项目维护者只发布源代码，不运营面向公众的社区版托管服务；本条款中的“我们”指你所用实例的运营方。",
+      en: "The GoDeeper community edition is open-source software. The project maintainers publish source code only and do not operate a public hosted community service; \"we\" in these Terms means the operator of the instance you use.",
     },
   ],
   sections: [

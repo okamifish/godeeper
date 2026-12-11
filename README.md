@@ -7,6 +7,8 @@ GoDeeper is an AI-assisted spatial thinking canvas. You build a graph of notes, 
 
 This repository is the **community edition**: a self-hosted, MIT-licensed build that runs on your own infrastructure, your own Supabase project, and your own AI provider key.
 
+The project maintainers do not operate a hosted community service. When you self-host, accounts, canvases, uploaded images, and AI keys stay in your own deployment and database; the maintainers do not receive them.
+
 ## What's included
 
 - Canvas engine: nodes, links, groups, notes, and multiple canvases per account.
