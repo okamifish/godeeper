@@ -110,3 +110,21 @@ export async function deleteAuthUser(userId: string) {
   const { error } = await supabase.auth.admin.deleteUser(userId);
   if (error) throw new Error(error.message);
 }
+
+function isMissingAuthUser(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  return /not\s*found|user_not_found/i.test(message);
+}
+
+/**
+ * 删除账号：先删认证账号，再删业务数据（外键级联删除画布、节点、评论等）。
+ * 认证账号已不存在时继续清理业务数据，避免留下既不能登录也无法重新注册的孤儿记录。
+ */
+export async function deleteAccount(userId: string) {
+  try {
+    await deleteAuthUser(userId);
+  } catch (error) {
+    if (!isMissingAuthUser(error)) throw error;
+  }
+  await db.delete(users).where(eq(users.id, userId));
+}
