@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend typecheck and tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+      SUPABASE_URL: http://127.0.0.1:50060
+      SUPABASE_SECRET_KEY: ci-placeholder
+      ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      # prompt-resolver 需要真实数据库；集成测试也放在本地/后续独立 job。
+      - run: npx vitest run tests/unit tests/contract --exclude "**/prompt-resolver.test.ts"
+
+  frontend:
+    name: Frontend typecheck, tests and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      # 存量代码还有一批 lint 错误（多为模板/未使用变量）；先让 lint 进入 CI 但不阻断，
+      # 清理完成后再改成 blocking。
+      - run: npm run lint
+        continue-on-error: true
+      - run: npm run test:run
+      - run: npx next build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:3001
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:50060
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder

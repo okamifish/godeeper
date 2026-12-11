@@ -1,0 +1,94 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# Build output
+frontend/.next/
+frontend/out/
+backend/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug
+npm-debug.log*
+*.log
+*.pid
+
+# Local agent tooling
+.agents/
+.claude/
+.playwright-mcp/
+/package.json
+/package-lock.json
+/skills-lock.json
+
+# Local reference files
+/supabase-*.png
+# 本地竞品分析与商业决策记录，不进公开仓
+docs/competitive/
+supabase/config.local.toml
+supabase/.temp/
+supabase/.branches/
+*.zip
+
+# Local logs and sensitive notes
+logs/
+info/
+
+# Generated / test artifacts
+frontend/storybook-static/
+frontend/test-artifacts/
+*.tsbuildinfo
+
+# Temporary local screenshots
+frontend/upload url.png
+
+# CodeGraph index
+.codegraph/
+
+# Test coverage
+frontend/coverage/
+
+# Vercel
+frontend/.vercel/
+
+# Debug screenshots & temp files
+test-*.png
+debug-screenshot.png
+docs/_*.png
+*.html
+!docs/*.html
+!frontend/src/app/**/*.html
+!frontend/public/*.html
+docs/_type_probe*.html
+
+# 本地测试用的 env 备份（含密钥，禁止入库）
+backend/.env.testbak
+
+# 报告、计划、决策与审查文档只保留在本地，不入公开仓
+# 注意：必须放在上面 `!docs/*.html` 之后，否则会被重新纳入
+docs/*.html
+docs/decisions/
+# 内部评估报告、品牌草稿与参考截图
+docs/*-assessment.md
+docs/2026-12-04.md
+docs/mystory.md
+docs/welcome-app.png
+# 本地计划与报告
+.trae/
+workflow/current/*
+!workflow/current/.gitkeep

@@ -1,0 +1,21 @@
+import type { Context, Next } from "hono";
+import { getDecryptedApiKey } from "../services/auth.service";
+import { resolveDefaultModel } from "../lib/model-defaults";
+
+/**
+ * 社区版使用 BYOK：没有配置模型 Key 的账号不允许调用 AI 接口，
+ * 避免后端静默回退到默认模型（用户会以为自己的配置生效了）。
+ */
+export async function requireAiConfig(c: Context, next: Next) {
+  const user = c.get("user");
+  const keyInfo = await getDecryptedApiKey(user.id);
+  if (!keyInfo) {
+    return c.json({
+      error: "AI_NOT_CONFIGURED",
+      message: "Please configure your own AI model in Settings before running AI tasks.",
+    }, 400);
+  }
+  c.set("aiMode", "byok");
+  c.set("aiModel", keyInfo.modelName || resolveDefaultModel(keyInfo.provider, keyInfo.baseUrl));
+  await next();
+}
