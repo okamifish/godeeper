@@ -37,7 +37,7 @@ export const hasLegalPlaceholders =
 export const privacyPolicy: LegalDoc = {
   slug: "privacy",
   title: { zh: "隐私政策", en: "Privacy Policy" },
-  updated: "2026-12-06",
+  updated: "2026-12-12",
   intro: [
     {
       zh: `本隐私政策说明 ${LEGAL_META.operator}（以下简称“我们”）在你使用 GoDeeper 网站、Web 应用、公开分享页与相关接口时，如何收集、使用、保存和共享你的个人信息。本政策是《服务条款》的组成部分。`,
@@ -59,28 +59,28 @@ export const privacyPolicy: LegalDoc = {
       ],
       bullets: [
         {
-          zh: "账号信息：邮箱地址、显示名称、头像（可选），以及邮箱验证与登录状态。",
-          en: "Account information: email address, display name, optional avatar, and email verification and sign-in status.",
+          zh: "账号信息：邮箱地址、显示名称（可选），以及邮箱验证与登录状态。密码由 Supabase Auth 处理，我们不保存明文密码。",
+          en: "Account information: email address, optional display name, and email verification and sign-in status. Passwords are handled by Supabase Auth; we do not store plaintext passwords.",
         },
         {
           zh: "你创建的内容：画布名称、节点标题与正文、连线、分组、备注、图片，以及公开分享设置与评论。",
           en: "Your content: canvas names, node titles and bodies, links, groups, notes, images, public sharing settings, and comments.",
         },
         {
-          zh: "AI 配置：你自行选择的模型服务商、模型名称、接口地址与 API Key。API Key 会以加密形式保存，详见第 7 节。",
-          en: "AI configuration: the model provider, model name, API base URL, and API key you choose. API keys are stored encrypted; see Section 7.",
+          zh: "AI 配置：你选择的模型服务商、模型名称、接口地址与 API Key。API Key 不会通过账号接口返回给浏览器；服务器使用 AES-256-GCM 加密后保存，仅用于代你调用所选服务商。浏览器还会在本地存储中保留一份副本用于自动填充，你可以在设置中清除，或清除浏览器数据。",
+          en: "AI configuration: the model provider, model name, API base URL, and API key you choose. Your API key is never returned through the account API; the server stores it encrypted with AES-256-GCM and uses it only to call the provider you selected. Your browser also keeps a local copy for autofill; you can clear it in settings or by clearing browser data.",
         },
         {
-          zh: "使用与运行记录：AI 任务的模型、token 数量、耗时、状态与错误信息，用于额度统计、滥用防护和故障排查。",
-          en: "Usage and run records: model, token counts, duration, status, and error messages for AI tasks, used for quota accounting, abuse prevention, and troubleshooting.",
+          zh: "使用与运行记录：AI 任务的模型、token 数量、耗时、状态与错误信息，用于用量统计、滥用防护和故障排查；不记录提示词与输出正文。",
+          en: "Usage and run records: model, token counts, duration, status, and error messages for AI tasks, used for usage statistics, abuse prevention, and troubleshooting; prompts and output bodies are not recorded.",
         },
         {
-          zh: "设备与日志：托管服务商可能记录 IP 地址、浏览器与设备类型、请求时间与错误日志。",
-          en: "Device and logs: our hosting providers may record IP addresses, browser and device type, request times, and error logs.",
+          zh: "设备与日志：服务器与托管服务商的标准访问日志可能记录 IP 地址、浏览器与设备类型、请求时间与错误信息，用于安全防护和故障排查。",
+          en: "Device and logs: standard access logs on our servers and hosting providers may record IP addresses, browser and device type, request times, and error information for security and troubleshooting.",
         },
         {
-          zh: "本地偏好：语言、主题、快捷键、镜头位置等保存在你的浏览器中。",
-          en: "Local preferences: language, theme, keyboard shortcuts, and viewport position are stored in your browser.",
+          zh: "本地偏好与缓存：语言、主题、快捷键、镜头位置、画布正文缓存，以及上述 API Key 本地副本，保存在你的浏览器中。",
+          en: "Local preferences and caches: language, theme, keyboard shortcuts, viewport position, cached canvas bodies, and the local API key copy described above are stored in your browser.",
         },
       ],
     },
@@ -105,6 +105,18 @@ export const privacyPolicy: LegalDoc = {
           en: "The GoDeeper community edition uses a bring-your-own-key (BYOK) model: when you use an AI feature, the canvas content needed to complete that request is forwarded from our server to the model provider you configured. How that provider stores, uses, or trains on your data depends on your agreement and account settings with them; please review their privacy policy.",
         },
         {
+          zh: "当你使用链接解析功能时，服务器会抓取你提交的链接正文，并把它与本次请求一起发送给你配置的模型服务商。",
+          en: "When you use link analysis, our server fetches the page you submitted and sends its text to the model provider you configured as part of that request.",
+        },
+        {
+          zh: "如果部署方启用了图片文字识别（OCR）或问题深度评估，相关图片、问题与少量上下文会发送给对应的第三方处理服务；未启用的部署不会发送这些数据。",
+          en: "If the operator enables image text recognition (OCR) or question-depth evaluation, the relevant images, questions, and a small amount of context are sent to the corresponding third-party processing service. Deployments that do not enable these features do not send such data.",
+        },
+        {
+          zh: "为处理支持请求、排查故障与应对滥用，经授权的管理员可以查看账号信息、画布内容与运行记录。管理员访问受部署方的权限控制。",
+          en: "Authorized administrators may access account information, canvas content, and run records to handle support requests, troubleshoot failures, and address abuse. Administrator access is controlled by the operator.",
+        },
+        {
           zh: "公开分享是主动行为：你选择公开的画布可以被任何获得链接的人查看。请不要在公开画布中放置敏感个人信息。",
           en: "Public sharing is your choice: a canvas you publish can be viewed by anyone with the link. Do not place sensitive personal information in a public canvas.",
         },
@@ -120,8 +132,12 @@ export const privacyPolicy: LegalDoc = {
       ],
       bullets: [
         {
-          zh: "服务提供商：提供数据库与认证（Supabase）、托管与存储、邮件发送、错误监控等基础设施的服务商，仅在为我们提供服务所必需的范围内处理数据。",
-          en: "With service providers: vendors that provide database and authentication (Supabase), hosting and storage, email delivery, and error monitoring, only as needed to provide their services to us.",
+          zh: "服务提供商：提供数据库与认证（Supabase）、对象存储、托管与邮件发送等基础设施的服务商，仅在为我们提供服务所必需的范围内处理数据。",
+          en: "With service providers: vendors that provide database and authentication (Supabase), object storage, hosting, and email delivery, only as needed to provide their services to us.",
+        },
+        {
+          zh: "部署方启用的第三方处理服务：例如 OCR 服务商或问题深度评估服务，仅在对应功能启用时接收必要数据。",
+          en: "With third-party processing services enabled by the operator: for example an OCR provider or a question-depth evaluation service, which receive necessary data only when the corresponding feature is enabled.",
         },
         {
           zh: "你指定的 AI 服务商：当你使用 BYOK 功能时，必要内容会发送给该服务商。",
@@ -145,8 +161,8 @@ export const privacyPolicy: LegalDoc = {
       heading: { zh: "5. Cookie 与本地存储", en: "5. Cookies and Local Storage" },
       paragraphs: [
         {
-          zh: "我们使用必要的本地存储或 Cookie 来保持登录状态、防止跨站请求伪造，并记住你的语言、主题与快捷键偏好。社区版默认不集成广告 Cookie 或第三方行为分析；如果你的部署方自行接入分析工具，应由其向你披露。",
-          en: "We use essential local storage or cookies to keep you signed in, prevent cross-site request forgery, and remember your language, theme, and shortcut preferences. The community edition does not include advertising cookies or third-party behavioral analytics by default; if your operator adds analytics, they must disclose it to you.",
+          zh: "我们使用必要的本地存储来保持登录状态、携带会话凭证，并记住你的语言、主题与快捷键偏好，同时缓存部分画布正文以便快速打开。社区版默认不集成广告 Cookie 或第三方行为分析；如果你的部署方自行接入分析工具，应由其向你披露。",
+          en: "We use essential local storage to keep you signed in, carry session credentials, remember your language, theme, and shortcut preferences, and cache parts of canvas bodies for faster loading. The community edition does not include advertising cookies or third-party behavioral analytics by default; if your operator adds analytics, they must disclose it to you.",
         },
         {
           zh: "你可以在浏览器中清除这些数据，但清除后可能需要重新登录，偏好设置也会恢复默认。",
@@ -158,16 +174,16 @@ export const privacyPolicy: LegalDoc = {
       heading: { zh: "6. 数据保留", en: "6. Data Retention" },
       paragraphs: [
         {
-          zh: "账号信息与画布内容会保留至你删除它们或删除账号。删除的画布会在“最近删除”中保留 30 天，之后从活跃数据中清除。",
-          en: "Account information and canvas content are kept until you delete them or your account. Deleted canvases remain in \"Recently deleted\" for 30 days before being removed from active data.",
+          zh: "账号信息与画布内容会保留至你删除它们或删除账号。删除画布时系统先做软删除标记，通常最多保留 30 天后从活跃数据库中清除；实际清理在后续访问时触发，时间取决于部署方的运行情况。界面当前不提供画布回收站。",
+          en: "Account information and canvas content are kept until you delete them or your account. Deleting a canvas applies a soft-delete marker; the record is normally kept for up to 30 days and then removed from the active database. Cleanup runs on later access, so timing depends on how the operator runs the service. The interface does not currently provide a canvas recycle bin.",
         },
         {
-          zh: "账号删除后，活跃数据库中的相关信息会被删除；备份中的副本会按备份周期自然过期。法律要求保留的记录（如账单）会在法定期限内保留。",
-          en: "When an account is deleted, related information in active databases is removed; copies in backups expire on their normal schedule. Records we must keep by law (such as billing records) are retained for the required period.",
+          zh: "账号删除会移除活跃数据库中的账号记录及关联内容（画布、节点、评论等），并同时删除 Supabase Auth 中的登录账号；备份中的副本按部署方设定的备份周期过期。法律要求保留的记录会在法定期限内保留。",
+          en: "Deleting an account removes the account record and related content (canvases, nodes, comments, and similar data) from the active database, and also deletes the sign-in account in Supabase Auth. Copies in backups expire on the backup schedule set by the operator. Records we must keep by law are retained for the required period.",
         },
         {
-          zh: "目前账号删除需要联系我们处理；删除前请先导出需要保留的画布。",
-          en: "Account deletion currently requires contacting us. Export any canvases you want to keep before requesting deletion.",
+          zh: "目前账号删除需要联系部署方管理员处理；删除前请先导出需要保留的画布。",
+          en: "Account deletion currently requires contacting the operator's administrator. Export any canvases you want to keep before requesting deletion.",
         },
       ],
     },
@@ -175,8 +191,8 @@ export const privacyPolicy: LegalDoc = {
       heading: { zh: "7. 安全", en: "7. Security" },
       paragraphs: [
         {
-          zh: "我们采取合理的技术与组织措施保护你的信息，包括传输加密（HTTPS）、对 API Key 使用 AES-256-GCM 加密存储，以及限制数据访问权限。",
-          en: "We use reasonable technical and organizational measures to protect your information, including encryption in transit (HTTPS), AES-256-GCM encryption for stored API keys, and access controls.",
+          zh: "我们采取合理的技术与组织措施保护你的信息，包括传输加密（HTTPS）、对服务器端保存的 API Key 使用 AES-256-GCM 加密，以及限制数据访问权限。浏览器本地保存的 API Key 副本不受服务器端加密保护，请在共用设备上使用后清除本地数据或退出登录。",
+          en: "We use reasonable technical and organizational measures to protect your information, including encryption in transit (HTTPS), AES-256-GCM encryption for API keys stored on the server, and access controls. The local API key copy stored in your browser is not protected by server-side encryption; on shared devices, clear local data or sign out after use.",
         },
         {
           zh: "没有任何系统能保证绝对安全。如果你发现账号或数据可能已被泄露，请立即联系我们。",
@@ -228,8 +244,8 @@ export const privacyPolicy: LegalDoc = {
       heading: { zh: "12. 本政策的变更", en: "12. Changes to This Policy" },
       paragraphs: [
         {
-          zh: "我们可能不时更新本政策。发生重大变更时，我们会通过邮件或应用内提示通知你，并更新页面顶部的“最后更新”日期。",
-          en: "We may update this policy from time to time. If we make material changes, we will notify you by email or in the app and update the \"Last updated\" date at the top of this page.",
+          zh: "我们可能不时更新本政策。发生重大变更时，我们会更新本页面内容与“最后更新”日期，并在合理可行时通过应用内提示或邮件通知你。",
+          en: "We may update this policy from time to time. If we make material changes, we will update this page and the \"Last updated\" date, and where reasonably practicable notify you in the app or by email.",
         },
       ],
     },
@@ -248,7 +264,7 @@ export const privacyPolicy: LegalDoc = {
 export const termsOfService: LegalDoc = {
   slug: "terms",
   title: { zh: "服务条款", en: "Terms of Service" },
-  updated: "2026-12-06",
+  updated: "2026-12-12",
   intro: [
     {
       zh: `欢迎使用 GoDeeper。本服务条款（以下简称“条款”）是你与 ${LEGAL_META.operator}（以下简称“我们”）之间关于使用 GoDeeper 网站、Web 应用、公开分享页与相关接口的协议。`,
@@ -299,6 +315,10 @@ export const termsOfService: LegalDoc = {
           en: "The community edition uses BYOK. You must obtain an API key from a model provider. Fees, quotas, data processing, and compliance obligations between you and that provider are governed by your agreement with them.",
         },
         {
+          zh: "部署方可能启用额外的第三方处理服务（如图片文字识别或问题深度评估）。这些处理的范围与目的会在隐私政策中说明。",
+          en: "The operator may enable additional third-party processing services (such as image text recognition or question-depth evaluation). Their scope and purpose are described in the Privacy Policy.",
+        },
+        {
           zh: "你应确保 API Key 的保管与使用符合服务商条款，并自行承担由此产生的费用。AI 输出可能不准确、不完整或具有误导性，不应作为唯一依据或专业建议。",
           en: "You must keep and use your API key in compliance with the provider's terms and are responsible for charges it incurs. AI output may be inaccurate, incomplete, or misleading and should not be your only source of truth or a substitute for professional advice.",
         },
@@ -308,8 +328,8 @@ export const termsOfService: LegalDoc = {
       heading: { zh: "5. 你的内容", en: "5. Your Content" },
       paragraphs: [
         {
-          zh: "你保留你在本服务中创建内容的全部权利。你授予我们一项有限的、非独占的许可，仅为向你提供、保护与改进服务而托管、存储、处理、传输和展示这些内容，包括按你的操作发送给 AI 服务商或公开分享给获得链接的人。",
-          en: "You retain all rights in the content you create in the Service. You grant us a limited, non-exclusive license to host, store, process, transmit, and display that content solely to provide, secure, and improve the Service, including sending it to AI providers at your request or sharing it publicly with anyone who has the link.",
+          zh: "你保留你在本服务中创建内容的全部权利。你授予我们一项有限的、非独占的许可，仅为向你提供与保护服务而托管、存储、处理、传输和展示这些内容，包括按你的操作发送给 AI 服务商或公开分享给获得链接的人。",
+          en: "You retain all rights in the content you create in the Service. You grant us a limited, non-exclusive license to host, store, process, transmit, and display that content solely to provide and secure the Service, including sending it to AI providers at your request or sharing it publicly with anyone who has the link.",
         },
         {
           zh: "你应确保你对上传的内容拥有必要权利，且内容与你的使用不违反法律或他人权利。公开分享后，我们无法收回他人已经复制或保存的内容。",
@@ -400,8 +420,8 @@ export const termsOfService: LegalDoc = {
       heading: { zh: "13. 条款变更", en: "13. Changes to These Terms" },
       paragraphs: [
         {
-          zh: "我们可能更新本条款。发生重大变更时，我们会通过邮件或应用内提示通知你，并更新页面顶部的“最后更新”日期。变更生效后继续使用本服务，即表示你接受更新后的条款。",
-          en: "We may update these Terms. If we make material changes, we will notify you by email or in the app and update the \"Last updated\" date at the top of this page. Continuing to use the Service after changes take effect means you accept the updated Terms.",
+          zh: "我们可能更新本条款。发生重大变更时，我们会更新本页面内容与“最后更新”日期，并在合理可行时通过应用内提示或邮件通知你。变更生效后继续使用本服务，即表示你接受更新后的条款。",
+          en: "We may update these Terms. If we make material changes, we will update this page and the \"Last updated\" date, and where reasonably practicable notify you in the app or by email. Continuing to use the Service after changes take effect means you accept the updated Terms.",
         },
       ],
     },
