@@ -36,7 +36,7 @@ This repository is the **community edition**: a self-hosted, MIT-licensed build.
 npx supabase start
 ```
 
-Use the printed local URL and keys in the two env files. This repository's `supabase/config.toml` sets the local API port to `50060` and the database port to `50061` (not the Supabase defaults `54321`/`54322`), so `DATABASE_URL` should use `127.0.0.1:50061` and `SUPABASE_URL` should use `http://127.0.0.1:50060`. Start Supabase before filling in the env files and running migrations.
+Use the printed local URL and keys in the two env files. This repository's `supabase/config.toml` uses the Supabase default ports, so `DATABASE_URL` should use `127.0.0.1:54322` and `SUPABASE_URL` should use `http://127.0.0.1:54321`. Start Supabase before filling in the env files and running migrations.
 
 ### 3. Backend
 
