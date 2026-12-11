@@ -16,6 +16,8 @@ Use the printed API URL, publishable key and service-role key. This repository's
 
 Create a project, then use the project's Postgres connection string, API URL, publishable key and service-role key.
 
+In Supabase, open Authentication → URL Configuration and set **Site URL** to your public frontend address, then add that address (for example `https://your-domain/**`) to the allowed redirect URLs. Otherwise confirmation and password-reset emails will point to `localhost`.
+
 ## 2. Backend
 
 ```bash
@@ -46,7 +48,7 @@ npm run db:seed
 npm run dev
 ```
 
-`GET /health` should return `{ "ok": true }` when the service is up.
+`GET /health` returns JSON with `status`, `version`, `uptimeSeconds`, `dbOk`, and `timestamp`; `dbOk` is `true` when the database connection works.
 
 ## 3. Frontend
 
@@ -100,6 +102,7 @@ The public landing page is `frontend/public/landing.html` and is served at `/lan
 - `ENCRYPTION_KEY` is backed up; losing it makes stored user API keys unreadable.
 - Database backups are enabled and tested.
 - Admin emails are explicitly listed; there is no default admin password.
+- Replace the legal placeholders (`operator`, `email`, `jurisdiction`) in `frontend/src/lib/legal-content.ts` before a public deployment.
 - Run a secret scan before every deployment.
 
 ## 6. Go-live checklist
@@ -117,7 +120,10 @@ The public landing page is `frontend/public/landing.html` and is served at `/lan
 ## 7. Known limitations
 
 - AI runs in BYOK mode: each user configures their own model provider.
+- Hosted AI, payments, and team collaboration are not included.
 - The admin surface is intentionally minimal; some operational settings are read-only.
+- There is no canvas recycle bin; deleted canvases are purged after the retention window.
+- OCR and question-depth evaluation work only when the operator configures the corresponding third-party service.
 
 ## Updating
 

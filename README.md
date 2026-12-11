@@ -5,7 +5,22 @@
 
 GoDeeper is an AI-assisted spatial thinking canvas. You build a graph of notes, questions, sources and results, and use AI to deepen one branch at a time instead of generating a wall of text.
 
-This repository is the **community edition**: a self-hosted, MIT-licensed build. It contains the canvas engine, tasks and context, BYOK AI, Markdown/HTML reports, publishing and comments, multiple cloud canvases, and the basic admin surface.
+This repository is the **community edition**: a self-hosted, MIT-licensed build that runs on your own infrastructure, your own Supabase project, and your own AI provider key.
+
+## What's included
+
+- Canvas engine: nodes, links, groups, notes, and multiple canvases per account.
+- BYOK AI: OpenAI, Anthropic, OpenRouter, SiliconFlow, or a custom OpenAI-compatible endpoint.
+- Source import: links and text, with optional image OCR when the operator configures an OCR service.
+- Reports: Markdown and HTML output.
+- Publishing and comments: read-only public links; commenting requires sign-in.
+- Admin surface: users, canvases, AI usage, task logs, model and prompt settings, and risk settings.
+
+## Not included
+
+- Hosted or managed AI, subscriptions, and payments.
+- Team collaboration and other commercial capabilities distributed as separate builds.
+- Third-party analytics or advertising scripts.
 
 ## Documentation
 
@@ -28,7 +43,7 @@ This repository is the **community edition**: a self-hosted, MIT-licensed build.
 
 - Node.js 20+
 - npm
-- Docker (for local Supabase) or a hosted Postgres/Supabase project
+- A Supabase project, or Docker if you want to run Supabase locally
 
 ### 2. Local Supabase (optional)
 
@@ -45,12 +60,21 @@ cd backend
 npm install
 cp .env.example .env
 # fill DATABASE_URL, SUPABASE_URL, SUPABASE_SECRET_KEY, ENCRYPTION_KEY
+# also set CORS_ORIGINS and ADMIN_EMAILS
 npm run db:migrate
 npm run db:seed
 npm run dev
 ```
 
-The API runs on `http://localhost:3001`. `GET /health` returns `{ "ok": true }` when the service is up.
+Generate `ENCRYPTION_KEY` with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Keep this key stable and backed up: losing it makes stored user API keys unreadable.
+
+The API runs on `http://localhost:3001`. `GET /health` returns JSON with `status`, `version`, `uptimeSeconds`, `dbOk`, and `timestamp`; `dbOk` is `true` when the database connection works.
 
 On Windows you can also run `start-godeeper.cmd`; it creates the env files from the examples and opens both dev servers. If you use a local Supabase, start it first (step 2).
 
@@ -60,11 +84,15 @@ On Windows you can also run `start-godeeper.cmd`; it creates the env files from 
 cd frontend
 npm install
 cp .env.example .env.local
-# fill NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+# fill NEXT_PUBLIC_API_URL, NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 npm run dev
 ```
 
 Open `http://localhost:3000`. The public landing page is available at `http://localhost:3000/landing.html`.
+
+### 5. Admin access
+
+Set `ADMIN_EMAILS` in the backend env to the exact email addresses that should access `/admin` (comma-separated), then restart the backend. There is no default administrator account or password.
 
 ## Tests
 
@@ -79,11 +107,16 @@ npm run test:run
 npx next build
 ```
 
+## Deployment
+
+See [Self-hosting](./docs/self-hosting.md). In short: put both services behind HTTPS, set `CORS_ORIGINS` to the public frontend origin, and set `NEXT_PUBLIC_*` variables **before** building the frontend, because they are embedded at build time.
+
 ## Security
 
-- Never commit `.env`, `.env.local`, API keys, database passwords or service-role keys.
-- AI keys are stored encrypted per user; BYOK means the provider bills the user directly.
-- If you find a security issue, please follow [SECURITY.md](./SECURITY.md) instead of opening a public issue.
+- Never commit `.env`, `.env.local`, API keys, database passwords, or service-role keys.
+- API keys are encrypted at rest on the server with AES-256-GCM. The browser also keeps a local copy for autofill; clear site data on shared devices.
+- Uploaded images stay in a private Supabase Storage bucket and are served through short-lived signed URLs.
+- If you find a security issue, follow [SECURITY.md](./SECURITY.md) instead of opening a public issue.
 
 ## Contributing
 
