@@ -14,6 +14,7 @@ import {
   runPromptComparison,
   suggestPromptImprovement,
 } from "../services/ai.service";
+import { deleteAccount } from "../services/auth.service";
 
 const admin = new Hono<{ Variables: Variables }>();
 
@@ -148,8 +149,12 @@ admin.get("/users", async (c) => {
 });
 
 admin.delete("/users/:id", async (c) => {
-  await db.delete(users).where(eq(users.id, c.req.param("id")));
-  return c.json({ ok: true });
+  try {
+    await deleteAccount(c.req.param("id"));
+    return c.json({ ok: true });
+  } catch {
+    return c.json({ error: "Failed to delete account" }, 502);
+  }
 });
 
 admin.get("/users/:id", async (c) => {
